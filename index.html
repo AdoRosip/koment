@@ -3,253 +3,237 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="KoMent — strategické partnerstvo pre firmy, ktoré chcú rásť s jasnosťou, tempom a kontrolou.">
-  <title>KoMent | Stratégia. Jasnosť. Rast.</title>
+  <meta name="description" content="KoMent - strategicke partnerstvo pre firmy, ktore potrebuju jasny smer, rozhodnost a kontrolovany rast.">
+  <title>KoMent | Signal pre rast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-scan"></div>
+    <p>INITIALIZING KOMENT SIGNAL</p>
+    <strong id="loaderCount">00</strong>
+  </div>
+
+  <canvas class="signal-canvas" id="signalCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
-    <div class="container nav-wrap">
-      <a href="#hero" class="brand" aria-label="KoMent domov">
-        <img src="assets/komentLogo.svg" alt="Kinimod logo" class="brand-logo">
-        <span>KoMent</span>
-      </a>
+    <a href="#hero" class="brand" aria-label="KoMent domov">
+      <img src="assets/komentLogo.svg" alt="KoMent logo" class="brand-logo">
+      <span>KoMent</span>
+    </a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="mainNav">
-        <span></span>
-        <span></span>
-      </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Otvorit menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span>
+      <span></span>
+    </button>
 
-      <nav class="main-nav" id="mainNav" aria-label="Hlavná navigácia">
-        <a href="#services">Služby</a>
-        <a href="#impact">Výsledky</a>
-        <a href="#approach">Prístup</a>
-        <a href="#insights">Poznatky</a>
-        <a href="#contact" class="nav-cta">Dohodnúť hovor</a>
-      </nav>
-    </div>
+    <nav class="main-nav" id="mainNav" aria-label="Hlavna navigacia">
+      <a href="#services">System</a>
+      <a href="#impact">Impact</a>
+      <a href="#approach">Ritual</a>
+      <a href="#insights">Archive</a>
+      <a href="#contact">Signal</a>
+    </nav>
   </header>
 
   <main>
-    <!-- Hero: immersive first impression -->
-    <section class="hero" id="hero">
-      <div class="hero-bg" id="heroBg" role="img" aria-label="Mestská panoráma symbolizujúca strategický rast"></div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-
-      <div class="container hero-content reveal">
-        <p class="kicker">Strategické partnerstvo pre ambiciózne firmy</p>
-        <h1>Jasný smer.<br>Silné rozhodnutia.<br>Kontrolovaný rast.</h1>
-        <p class="hero-sub">
-          Pomáhame lídrom premieňať chaos na výkon.
-          Menej hluku, viac výsledkov.
-        </p>
-        <a href="#contact" class="btn btn-primary">Dohodnúť hovor</a>
+    <section class="hero scene" id="hero">
+      <div class="hero-media magnetic" data-cursor="DRAG LIGHT" aria-label="Abstraktna strategicka signalova skulptura" role="img">
+        <div class="signal-core" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="signal-shard shard-a" aria-hidden="true"></div>
+        <div class="signal-shard shard-b" aria-hidden="true"></div>
+        <div class="signal-shard shard-c" aria-hidden="true"></div>
       </div>
-
-      <a href="#services" class="scroll-indicator" aria-label="Posuňte nižšie">
-        <span></span>
-      </a>
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="hero-meta">
+        <span>INDEX 00</span>
+        <span>BRATISLAVA / STRATEGY OPS</span>
+      </div>
+      <div class="hero-content reveal">
+        <p class="kicker">Strategicke partnerstvo pre ambiciozne firmy</p>
+        <h1><span>Chaos</span><span>do jasneho</span><span>signalu.</span></h1>
+        <p class="hero-sub">KoMent meni rozhodovaci tlak na system, ktory drzi tempo, energiu timu a rast pod kontrolou.</p>
+      </div>
+      <a href="#services" class="scroll-cue" aria-label="Posunut nizsie">SCROLL / 01</a>
     </section>
 
-    <!-- Services -->
-    <section class="section section-light" id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Čo robíme</p>
-          <h2>Budujeme systémy, ktoré rastú s vami.</h2>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card reveal">
-            <span class="service-index">01</span>
-            <h3>Strategická orientácia</h3>
-            <p>Zjednotíme priority, vedenie a exekúciu do jedného smeru.</p>
-          </article>
-
-          <article class="service-card reveal">
-            <span class="service-index">02</span>
-            <h3>Výkonnostná architektúra</h3>
-            <p>Nastavíme procesy a metriky, ktoré zvyšujú tempo bez straty kontroly.</p>
-          </article>
-
-          <article class="service-card reveal">
-            <span class="service-index">03</span>
-            <h3>Obchodná akcelerácia</h3>
-            <p>Optimalizujeme ponuku, komunikáciu a predajný lievik pre stabilný rast tržieb.</p>
-          </article>
-
-          <article class="service-card reveal">
-            <span class="service-index">04</span>
-            <h3>Poradenstvo pre vedenie</h3>
-            <p>Partner pre kľúčové rozhodnutia v momentoch, kde ide o najviac.</p>
-          </article>
-        </div>
+    <section class="manifesto scene" aria-label="Manifest KoMent">
+      <div class="split-word" aria-hidden="true">CLARITY</div>
+      <div class="manifesto-copy reveal">
+        <p class="kicker">Manifest</p>
+        <blockquote>Ked sa firma hybe rychlejsie ako jej rozhodnutia, nevznika rast. Vznika sum.</blockquote>
+        <p>Navrhujeme rytmus, priority a exekucne systemy pre ludi, ktori uz nepotrebuju dalsiu prezentaciu. Potrebuju rez, tlak a presne rozhodnutia.</p>
+      </div>
+      <div class="manifesto-note reveal">
+        <span>NOISE FILTER</span>
+        <strong>47%</strong>
+        <p>rychlejsie rozhodovacie cykly po zavedeni pracovnych sprintov.</p>
       </div>
     </section>
 
-    <!-- Impact stats -->
-    <section class="section section-dark" id="impact">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Dopad</p>
-          <h2>Výsledky, ktoré hovoria jasne.</h2>
-        </div>
-
-        <div class="stats-grid">
-          <article class="stat reveal">
-            <p class="stat-value"><span class="counter" data-target="47">0</span>%</p>
-            <p class="stat-label">Priemerné zrýchlenie rozhodovacích cyklov</p>
-          </article>
-
-          <article class="stat reveal">
-            <p class="stat-value"><span class="counter" data-target="31">0</span>%</p>
-            <p class="stat-label">Nárast prevádzkovej efektivity do 6 mesiacov</p>
-          </article>
-
-          <article class="stat reveal">
-            <p class="stat-value"><span class="counter" data-target="120">0</span>+</p>
-            <p class="stat-label">Kľúčových workshopov a strategických sprintov</p>
-          </article>
-
-          <article class="stat reveal">
-            <p class="stat-value"><span class="counter" data-target="9">0</span>/10</p>
-            <p class="stat-label">Priemerné hodnotenie spolupráce od tímov vedenia</p>
-          </article>
-        </div>
+    <section class="systems scene" id="services">
+      <div class="section-rail">
+        <span>01</span>
+        <span>SYSTEM MAP</span>
+      </div>
+      <div class="systems-head reveal">
+        <p class="kicker">Co robime</p>
+        <h2>Nie sluzby. Operacny system pre rast.</h2>
+      </div>
+      <div class="service-console">
+        <article class="service-row reveal magnetic" data-cursor="OPEN">
+          <span>01</span>
+          <h3>Strategicka orientacia</h3>
+          <p>Zjednotenie priorit, vedenia a exekucie do jedneho smeru.</p>
+        </article>
+        <article class="service-row reveal magnetic" data-cursor="OPEN">
+          <span>02</span>
+          <h3>Vykonnostna architektura</h3>
+          <p>Procesy, metriky a rozhodovaci rytmus bez zbytocneho divadla.</p>
+        </article>
+        <article class="service-row reveal magnetic" data-cursor="OPEN">
+          <span>03</span>
+          <h3>Obchodna akceleracia</h3>
+          <p>Ostrenie ponuky, komunikacie a lievika pre stabilnejsi prijem.</p>
+        </article>
+        <article class="service-row reveal magnetic" data-cursor="OPEN">
+          <span>04</span>
+          <h3>Poradenstvo pre vedenie</h3>
+          <p>Partner pri rozhodnutiach, kde uz nestaci interny konsenzus.</p>
+        </article>
       </div>
     </section>
 
-    <!-- Process / timeline -->
-    <section class="section section-light" id="approach">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Ako pracujeme</p>
-          <h2>Tri kroky. Jeden cieľ: výkon bez kompromisov.</h2>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <div class="timeline-step">01</div>
-            <h3>Diagnostika</h3>
-            <p>Mapujeme realitu: vedenie, dáta, procesy, blokery.</p>
-          </article>
-
-          <article class="timeline-item reveal">
-            <div class="timeline-step">02</div>
-            <h3>Strategický dizajn</h3>
-            <p>Nastavíme prioritné iniciatívy, vlastnictvo a konkrétny plán.</p>
-          </article>
-
-          <article class="timeline-item reveal">
-            <div class="timeline-step">03</div>
-            <h3>Exekúcia & kontrola</h3>
-            <p>Implementujeme rytmus, reporting a rozhodovacie rámce.</p>
-          </article>
-        </div>
+    <section class="impact scene" id="impact">
+      <div class="impact-bg" aria-hidden="true"></div>
+      <div class="impact-title reveal">
+        <p class="kicker">Dopad</p>
+        <h2>Merania ako dokaz. Napatie ako palivo.</h2>
+      </div>
+      <div class="stats-strip">
+        <article class="stat reveal">
+          <p><span class="counter" data-target="47">0</span>%</p>
+          <span>rychlejsie rozhodnutia</span>
+        </article>
+        <article class="stat reveal">
+          <p><span class="counter" data-target="31">0</span>%</p>
+          <span>prevadzkova efektivita</span>
+        </article>
+        <article class="stat reveal">
+          <p><span class="counter" data-target="120">0</span>+</p>
+          <span>strategickych sprintov</span>
+        </article>
+        <article class="stat reveal">
+          <p><span class="counter" data-target="9">0</span>/10</p>
+          <span>hodnotenie spoluprace</span>
+        </article>
       </div>
     </section>
 
-    <!-- Brand statement -->
-    <section class="section section-quote">
-      <div class="container reveal">
-        <blockquote>
-          „Keď je stratégia jasná, energia tímu sa mení na hybnosť.“
-        </blockquote>
+    <section class="process scene" id="approach">
+      <div class="process-intro reveal">
+        <p class="kicker">Ako pracujeme</p>
+        <h2>Rast ako sekvencia kontrolovanych zasahov.</h2>
+      </div>
+      <div class="process-track">
+        <article class="process-step reveal">
+          <span>01 / CAPTURE</span>
+          <h3>Diagnostika</h3>
+          <p>Mapujeme realitu: vedenie, data, procesy, blokery a skryte uniky energie.</p>
+        </article>
+        <article class="process-step reveal">
+          <span>02 / DESIGN</span>
+          <h3>Strategicky dizajn</h3>
+          <p>Prioritne iniciativy, vlastnictvo, rozhodovacie pravidla a plan bez hmly.</p>
+        </article>
+        <article class="process-step reveal">
+          <span>03 / EXECUTE</span>
+          <h3>Exekucia a kontrola</h3>
+          <p>Rytmus sprintov, reporting, korekcie a vedenie tlaku tam, kde vytvara vykon.</p>
+        </article>
       </div>
     </section>
 
-    <!-- Insights / media -->
-    <section class="section section-light" id="insights">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Médiá / Poznatky</p>
-          <h2>Pohľady, ktoré formujú rozhodnutia.</h2>
-        </div>
-
-        <div class="insights-grid">
-          <a class="insight-card reveal" href="articles/leadership-tlak.html" aria-label="Čítať článok o vedení tímu">
-            <img src="assets/ronaldcandonga-job-5382501_1920.jpg" alt="Manažérske stretnutie" loading="lazy">
-            <div class="insight-content">
-              <p>Vedenie</p>
-              <h3>Ako viesť tím v období vysokého tlaku</h3>
-              <span class="read-more">Čítať článok →</span>
-            </div>
-          </a>
-
-          <a class="insight-card reveal" href="articles/focus-v-raste.html" aria-label="Čítať článok o strategickom zameraní">
-            <img src="assets/pexels-city-2178705_1280.jpg" alt="Mestská infraštruktúra" loading="lazy">
-            <div class="insight-content">
-              <p>Stratégia</p>
-              <h3>Prečo je zameranie najdrahšia mena v raste firmy</h3>
-              <span class="read-more">Čítať článok →</span>
-            </div>
-          </a>
-
-          <a class="insight-card reveal" href="articles/90-dni-framework.html" aria-label="Čítať článok o 90 dňovom rámci">
-            <img src="assets/kschneider2991-money-2180330_1920.jpg" alt="Business planning" loading="lazy">
-            <div class="insight-content">
-              <p>Exekúcia</p>
-              <h3>Rámec 90 dní: od nápadov k merateľnému dopadu</h3>
-              <span class="read-more">Čítať článok →</span>
-            </div>
-          </a>
-        </div>
-      </div>
+    <section class="break-scene scene" aria-label="Cinematicka medzihra">
+      <img src="assets/asmuse-tianjin-2185510_1920.jpg" alt="Nocne mesto a svetelne linie">
+      <p class="kinetic-word">NO MORE STATIC STRATEGY</p>
     </section>
 
-    <!-- Contact -->
-    <section class="section section-dark" id="contact">
-      <div class="container">
-        <div class="contact-panel reveal">
-          <div class="contact-copy">
-            <p class="kicker">Kontakt</p>
-            <h2>Začnime rozhovor, ktorý zmení váš ďalší kvartál.</h2>
-            <p>Napíšte nám pár viet. Ozveme sa s konkrétnym návrhom ďalšieho kroku.</p>
+    <section class="archive scene" id="insights">
+      <div class="archive-head reveal">
+        <p class="kicker">Media / Poznatky</p>
+        <h2>Archiv rozhodnuti, tlaku a rastu.</h2>
+      </div>
+      <div class="archive-list">
+        <a class="archive-item reveal magnetic" href="articles/leadership-tlak.html" data-cursor="READ">
+          <span>01</span>
+          <img src="assets/ronaldcandonga-job-5382501_1920.jpg" alt="Manazerske stretnutie" loading="lazy">
+          <div>
+            <p>VEDENIE</p>
+            <h3>Ako viest tim v obdobi vysokeho tlaku</h3>
           </div>
-
-          <form class="contact-form" id="contactForm" novalidate>
-            <label>
-              Meno
-              <input type="text" name="name" placeholder="Vaše meno" required>
-            </label>
-
-            <label>
-              E-mail
-              <input type="email" name="email" placeholder="vas@email.sk" required>
-            </label>
-
-            <label>
-              Správa
-              <textarea name="message" rows="4" placeholder="Čo aktuálne riešite?" required></textarea>
-            </label>
-
-            <button type="submit" class="btn btn-primary">Odoslať dopyt</button>
-            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-          </form>
-        </div>
+        </a>
+        <a class="archive-item reveal magnetic" href="articles/focus-v-raste.html" data-cursor="READ">
+          <span>02</span>
+          <img src="assets/pexels-city-2178705_1280.jpg" alt="Mestska infrastruktura" loading="lazy">
+          <div>
+            <p>STRATEGIA</p>
+            <h3>Preco je zameranie najdrahsia mena v raste firmy</h3>
+          </div>
+        </a>
+        <a class="archive-item reveal magnetic" href="articles/90-dni-framework.html" data-cursor="READ">
+          <span>03</span>
+          <img src="assets/kschneider2991-money-2180330_1920.jpg" alt="Business planovanie" loading="lazy">
+          <div>
+            <p>EXEKUCIA</p>
+            <h3>Ramec 90 dni: od napadov k meratelnemu dopadu</h3>
+          </div>
+        </a>
       </div>
+    </section>
+
+    <section class="contact scene" id="contact">
+      <div class="contact-title reveal">
+        <p class="kicker">Kontakt</p>
+        <h2>Start the signal.</h2>
+      </div>
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <label>
+          <span>Meno</span>
+          <input type="text" name="name" placeholder="Vase meno" required>
+        </label>
+        <label>
+          <span>E-mail</span>
+          <input type="email" name="email" placeholder="vas@email.sk" required>
+        </label>
+        <label>
+          <span>Sprava</span>
+          <textarea name="message" rows="4" placeholder="Co aktualne potrebujete rozhodnut?" required></textarea>
+        </label>
+        <button type="submit" class="btn magnetic" data-cursor="SEND">Odoslat signal</button>
+        <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-wrap">
-      <p>© <span id="currentYear"></span> KoMent</p>
-      <div class="social-links" aria-label="Sociálne siete">
-        <a href="#" aria-label="LinkedIn">LI</a>
-        <a href="#" aria-label="Instagram">IG</a>
-        <a href="#" aria-label="YouTube">YT</a>
-      </div>
-    </div>
+    <span>© <span id="currentYear"></span> KoMent</span>
+    <span>STRATEGY / EXECUTION / CONTROL</span>
   </footer>
 
   <aside class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent banner">
-    <p>Používame cookies pre lepší demo zážitok. Pokračovaním súhlasíte s ich použitím.</p>
-    <button class="btn btn-secondary" id="cookieAccept">Rozumiem</button>
+    <p>Pouzivame cookies pre lepsi demo zazitok.</p>
+    <button class="btn" id="cookieAccept">Rozumiem</button>
   </aside>
 
   <script src="script.js"></script>
